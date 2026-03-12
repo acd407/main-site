@@ -1,0 +1,6 @@
+[submodule "demos/2048"]
+	path = demos/2048
+	url = https://github.com/gabrielecirulli/2048.git
+[submodule "books/xv6-riscv-book-Chinese"]
+	path = books/xv6-riscv-book-Chinese
+	url = https://github.com/zhenyu-zang/xv6-riscv-book-Chinese.git

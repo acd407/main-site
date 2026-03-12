@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="generator" content=
+  "HTML Tidy for HTML5 for Linux version 5.6.0">
+  <title>黑客帝国-代码雨</title>
+  <style type="text/css">
+  body{margin: 0; padding: 0; overflow: hidden;}
+  </style>
+</head>
+<body>
+  <canvas id="canvas" style="background:black" width="620" height=
+  "340"></canvas>
+  <script type="text/javascript">
+  function main() {
+    //获取图形对象
+    var canvas = document.getElementById("canvas");
+    //获取图形的上下文
+    var context = canvas.getContext("2d");
+
+    //获取浏览器屏幕的宽度和高度
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    //设置canvas的宽度和高度
+    canvas.width = W;
+    canvas.height = H;
+    //每个文字的字体大小
+    var fontSize = 12;
+    //计算列
+    var colunms = Math.floor(W / fontSize);
+    //记录每列文字的y轴坐标
+    var drops = [];
+    //给每一个文字初始化一个起始点的位置
+    for (var i = 0; i < colunms; i++) {
+      drops.push(-Math.floor(Math.random()*72));
+    }
+    //运动的文字
+    var str_w1 = "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~" +
+    "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψω" +
+    "ÆÁÂÂÀÅÃÄÇÐÉÊÈËÍÎÌÏÑÓÔÒØÕÖÞÚÛÙÜÝáâæàåãäçéêèðëíîìïñóôòøõößþúûùüýÿ" +
+    "ĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſŉ";
+
+    var str_w2 = "アイウエオョカキクケコャュガギグゲゴサシスセソザジズゼゾェタティトゥダデドチヂツァォヅナニヌネノハヒホへバビブべボパピプペポフマミムメモヤ㇙ユヨッラリルレロワヰ于ヱヲヷヸヴヹヺきゃあーんン々ゝゞヽヾよりゟヿゕゖヵヶ个か乄〆ます" +
+    "ㄱㄲㄳㄴㄵㄶㄷㄸㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅃㅄㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅥㅦㅧㅨㅩㅪㅫㅬㅭㅮㅯㅰㅱㅲㅳㅴㅵㅶㅷㅸㅹㅺㅻㅼㅽㅾㅿㆀㆁㆂㆃㆄㆅㆆㆇㆈㆉㆊ";
+    //4:fillText(str,x,y);原理就是去更改y的坐标位置
+    //绘画的函数
+    function draw() {
+      //让背景逐渐由透明到不透明
+      context.fillStyle = "rgba(0,0,0,0.03)";
+      context.fillRect(0, 0, W, H);
+
+      //给字体设置样式
+      context.font = '12px monospaced';
+      //context.font = fontSize + 'px Source Code Pro';
+
+      //给字体添加颜色
+      context.fillStyle = "rgb(128, 255, 128)"; //随意更改字体颜色
+      fillStylebak = context.fillStyle;
+      //写入图形中
+      for (var i = 0; i < colunms; i++) {
+        var x = i * fontSize;
+        var y = drops[i] * fontSize;
+        context.fillStyle = "black";
+        context.fillText("██", x, y);
+        context.fillStyle = fillStylebak;
+
+        var index = Math.floor(Math.random() * (str_w1.length+str_w2.length));
+        if (index >= str_w1.length) {
+          context.fillText(str_w2[index - str_w1.length], x, y);
+        }
+        else {
+          context.fillText(str_w1[index], x + 0.25 * fontSize, y);
+        }
+        //如果要改变时间，肯定就是改变每次他的起点
+        if (y >= canvas.height && Math.random() > 0.96) {
+          drops[i] = 0;
+        }
+        if (Math.random() > 0.5)
+          drops[i]++;
+      }
+    };
+
+    function randColor() {
+      var r = Math.floor(Math.random() * 256);
+      var g = Math.floor(Math.random() * 256);
+      var b = Math.floor(Math.random() * 256);
+      return "rgb(" + r + "," + g + "," + b + ")";
+    }
+
+    draw();
+    //context.font = '12px monospaced';
+    //context.fillText("hello!", 50, 50);
+    setInterval(draw, 50);
+  };
+
+  function f() {  //获取图形对象
+    var canvas = document.getElementById("canvas");
+    //获取图形的上下文
+    var ctx = canvas.getContext("2d");
+    ctx.font = '12px monospaced';
+    ctx.fillText('Hello, World!', 50, 50);
+  }
+
+  window.onload = function() {
+    const font = new FontFace('monospaced', 'url(res/code_rain_monospaced.ttf)');
+    font.load().then(
+      (loadedFont) => {
+        document.fonts.add(loadedFont);
+        main();
+      }
+    );
+  }
+  </script>
+</body>
+</html>

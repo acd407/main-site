@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <title>
+            Main Page
+        </title>
+        <link rel="icon" href="res/acd407_base.png">
+        <style>
+        * {
+            font-family: "sans-serif";
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        li {
+            font-family: "serif";
+        }
+
+        p {
+            font-family: "serif";
+        }
+        </style>
+    </head>
+
+    <body>
+        <div style="float:right;">
+            <img src="res/acd407.png" alt="acd407" style="width:100px">
+        </div>
+        <div>
+            <h1>
+                Welcome to acd407's site!
+            </h1>
+        </div>
+        <p>
+            CCF 推荐国际学术会议和期刊目录
+            <a href="tools/academic-AI.html" target="_blank">AI</a>
+            <a href="tools/academic-CA.html" target="_blank">CA</a>
+        </p>
+        <div>
+            <h3>
+                Books:
+            </h3>
+            <i>hint: to preview markdown on your browser, please try <a href="https://github.com/simov/markdown-viewer"
+                target="_blank">this</a> extension.</i>
+            <p>
+                <a href="https://cloud-atlas.readthedocs.io/zh-cn/latest/" target="_blank">云图</a>
+            </p>
+            <p>
+                <a href="https://learnxinyminutes.com/" target="_blank">Learn X in Y minutes</a>
+            </p>
+            <p>
+                <a href="https://csdiy.wiki/" target="_blank">CS自学指南</a>
+            </p>
+            <p>
+                <a href="https://composingprograms.netlify.app/" target="_blank">SICP</a>《计算机程序的构造和解释》
+            </p>
+            <p>
+                <a href="https://ref.tool.axchen.top/" target="_blank">Quick Reference</a>
+            </p>
+            <p>
+                <a href="https://docs.openatom.club/" target="_blank">linux-insides-zh</a>
+            </p>
+            <p>
+                <a href="https://linux-kernel-labs-zh.github.io" target="_blank">linux kernel</a> lab
+            </p>
+            <p>
+            <h4>Python</h4>
+            <ul>
+                <li>
+                    <a href="https://docs.pythonlang.cn/3/" target="_blank">Python Docs</a>, python offical
+                    documents.
+                </li>
+                <li>
+                    <a href="https://leisurelicht.github.io/wtfpython-cn/" target="_blank">wtfpython</a>
+                </li>
+                <li>
+                    <a href="https://www.matplotlib.net/" target="_blank">MathPlotLib 中文帮助</a>
+                </li>
+                <li>
+                    <a href="https://matplotlib.org/cheatsheets/cheatsheets.pdf" target="_blank">MathPlotLib Cheat Sheet</a>
+                </li>
+                <li>
+                    <a href="https://pypandas.cn/" target="_blank">Pandas 中文帮助</a>
+                </li>
+                <li>
+                    <a href="https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf" target="_blank">Pandas Cheat Sheet</a>
+                </li>
+                <li>
+                    <a href="https://sklearn.apachecn.org/" target="_blank">sklearn 中文帮助</a>
+                </li>
+                <li>
+                    <a href="https://scikit-image.org/docs/stable/" target="_blank">scikit-image Docs</a>
+                </li>
+                <li>
+                    <a href="https://scikit-learn.org.cn/" target="_blank">sklearn Docs</a>
+                </li>
+            </ul>
+            </p>
+            <p>
+                <a href="https://atom-l.github.io/lua5.4-manual-zh/1.html" target="_blank">lua docs</a>, lua documents.
+            </p>
+            <p>
+                <a href="https://ctan.math.utah.edu/ctan/tex-archive/info/lshort/chinese/lshort-zh-cn.pdf" target="_blank">lshort-zh-cn.pdf</a>
+            </p>
+            <p>
+                <a href="books/xv6-riscv-book-Chinese/README.md" target="_blank">xv6 Chinese documents</a>
+            </p>
+        </div>
+        <div>
+            <h3>
+                Demos:
+            </h3>
+            <p>
+                <a href="demos/notification.html" target="_blank">notification</a>: using javascript
+            </p>
+            <p>
+                <a href="demos/code_rain.html" target="_blank">黑客帝国代码雨</a>
+            </p>
+            <p>
+                <a href="http://gobang2.light7.cn/" target="_blank">五子棋</a>
+            </p>
+            <p>
+                <a href="demos/2048/index.html" target="_blank">2048</a>: code is copy from
+                <a href="https://github.com/gabrielecirulli/2048" target="_blank">gabrielecirulli/2048</a>, invasion then
+                deletion
+            </p>
+            <p>
+                linux <a href="demos/date.sh" target="_blank">date</a>: using bash (fcgiwrap)
+            </p>
+        </div>
+        <div>
+            <h3>
+                Tools:
+            </h3>
+            <p>
+                <a href="https://micropython.org/webrepl/" target="_blank">micropython webrepl</a>: web repl for embedded python
+            </p>
+            <p>
+                <a href="tools/browser_size.html" target="_blank">浏览器显示空间大小查看器</a>
+            </p>
+            <p>
+                <a href="tools/fonts.html" target="_blank">系统字体查看器</a> (fcgiwrap)
+            </p>
+        </div>
+    </body>
+    <hr>
+    If you have any questions or suggestions, write to
+    <em>
+        acd407@qq.com
+    </em>
+    <hr>
+    <font size="-1">
+        <div id="lastModified"></div>
+    </font>
+
+    <script>
+    var xhr = new XMLHttpRequest();
+    xhr.open('HEAD', 'index.html', true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+                var lastModified = xhr.getResponseHeader('Last-Modified');
+                var date = new Date(lastModified);
+                // 将最后更改时间显示在<div>元素中
+                document.getElementById('lastModified').textContent = '文件最后更改时间：' + date;
+            } else {
+                console.error('无法获取文件信息');
+            }
+        }
+    };
+    xhr.send();
+    </script>
+
+</html>

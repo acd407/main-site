@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCF推荐学术期刊与会议</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        .header h2 {
+            color: #3498db;
+            font-weight: 500;
+            font-size: 1.4rem;
+        }
+
+        .category-section {
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .category-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-header {
+            padding: 15px 20px;
+            color: white;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .category-header h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .category-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* A类样式 */
+        .category-a .category-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        /* B类样式 */
+        .category-b .category-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        /* C类样式 */
+        .category-c .category-header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .publication-list {
+            padding: 0;
+        }
+
+        .publication-list li {
+            list-style: none;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            transition: background 0.2s;
+        }
+
+        .publication-list li:hover {
+            background: #f9f9f9;
+        }
+
+        .publication-list li.header-row {
+            font-weight: bold;
+            background: #f8f9fa;
+            color: #2c3e50;
+        }
+
+        .publication-list li:last-child {
+            border-bottom: none;
+        }
+
+        .publication-list li div {
+            padding: 5px 10px;
+        }
+
+        .serial {
+            width: 5%;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .abbr {
+            width: 10%;
+            font-weight: 600;
+            color: #3498db;
+        }
+
+        .full-name {
+            width: 40%;
+        }
+
+        .publisher {
+            width: 9%;
+            text-align: center;
+        }
+
+        .url {
+            width: 36%;
+        }
+
+        .url a {
+            color: #3498db;
+            text-decoration: none;
+            word-break: break-all;
+            transition: color 0.2s;
+        }
+
+        .url a:hover {
+            color: #e74c3c;
+            text-decoration: underline;
+        }
+
+        .publisher-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .publisher-acm {
+            background: #e74c3c;
+        }
+
+        .publisher-ieee {
+            background: #0066b3;
+        }
+
+        .publisher-elsevier {
+            background: #ff6d00;
+        }
+
+        .publisher-springer {
+            background: #6bab5b;
+        }
+
+        .publisher-usenix {
+            background: #8e44ad;
+        }
+
+        .publisher-ccf {
+            background: #34495e;
+        }
+
+        .publisher-wiley {
+            background: #0073b1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+
+            .serial,
+            .abbr,
+            .full-name,
+            .publisher,
+            .url {
+                width: 100%;
+                text-align: left;
+                margin-bottom: 5px;
+            }
+
+            .publication-list li.header-row {
+                display: none;
+            }
+
+            .publication-list li {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .publisher {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header h2 {
+                font-size: 1.2rem;
+            }
+
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .category-count {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>中国计算机学会推荐国际学术刊物与会议</h1>
+            <h2>计算机体系结构/并行与分布计算/存储系统</h2>
+        </div>
+        <!-- 期刊部分 -->
+        <div class="header">
+            <h2>学术期刊</h2>
+        </div>
+        <!-- A类期刊 -->
+        <div class="category-section category-a">
+            <div class="category-header">
+                <h3>A类期刊</h3>
+                <span class="category-count">6种期刊</span>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">刊物名称</div>
+                    <div class="full-name">刊物全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">TOCS</div>
+                    <div class="full-name">ACM Transactions on Computer Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tocs/">http://dblp.org/db/journals/tocs/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">TOS</div>
+                    <div class="full-name">ACM Transactions on Storage</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tos/">http://dblp.org/db/journals/tos/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">TCAD</div>
+                    <div class="full-name">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems
+                    </div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tcad/">http://dblp.org/db/journals/tcad/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">TC</div>
+                    <div class="full-name">IEEE Transactions on Computers</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tc">http://dblp.org/db/journals/tc</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">TPDS</div>
+                    <div class="full-name">IEEE Transactions on Parallel and Distributed Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tpds/">http://dblp.org/db/journals/tpds/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">TACO</div>
+                    <div class="full-name">ACM Transactions on Architecture and Code Optimization</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/taco/">http://dblp.org/db/journals/taco/</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- B类期刊 -->
+        <div class="category-section category-b">
+            <div class="category-header">
+                <h3>B类期刊</h3>
+                <span class="category-count">9种期刊</span>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">刊物名称</div>
+                    <div class="full-name">刊物全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">TAAS</div>
+                    <div class="full-name">ACM Transactions on Autonomous and Adaptive Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/taas/">http://dblp.org/db/journals/taas/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">TODAES</div>
+                    <div class="full-name">ACM Transactions on Design Automation of Electronic Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/todaes/">http://dblp.org/db/journals/todaes/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">TECS</div>
+                    <div class="full-name">ACM Transactions on Embedded Computing Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tecs/">http://dblp.org/db/journals/tecs/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">TRETS</div>
+                    <div class="full-name">ACM Transactions on Reconfigurable Technology and Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/trets/">http://dblp.org/db/journals/trets/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">TVLSI</div>
+                    <div class="full-name">IEEE Transactions on Very Large Scale Integration (VLSI) Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tvlsi/">http://dblp.org/db/journals/tvlsi/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">JPDC</div>
+                    <div class="full-name">Journal of Parallel and Distributed Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/jpdc/">http://dblp.org/db/journals/jpdc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">JSA</div>
+                    <div class="full-name">Journal of Systems Architecture: Embedded Software Design</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/jsa/">http://dblp.org/db/journals/jsa/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">8</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Parallel Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/pc">https://dblp.org/db/journals/pc</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">9</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Performance Evaluation: An International Journal</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/pe">https://dblp.org/db/journals/pe</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- C类期刊 -->
+        <div class="category-section category-c">
+            <div class="category-header">
+                <h3>C类期刊</h3>
+                <span class="category-count">13种期刊</span>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">刊物名称</div>
+                    <div class="full-name">刊物全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">JETC</div>
+                    <div class="full-name">ACM Journal on Emerging Technologies in Computing Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/jetc/">http://dblp.org/db/journals/jetc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Concurrency and Computation: Practice and Experience</div>
+                    <div class="publisher"><span class="publisher-badge publisher-wiley">Wiley</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/concurrency/">http://dblp.org/db/journals/concurrency/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">DC</div>
+                    <div class="full-name">Distributed Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/dc/">http://dblp.org/db/journals/dc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">FGCS</div>
+                    <div class="full-name">Future Generation Computer Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/fgcs/">http://dblp.org/db/journals/fgcs/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">TCC</div>
+                    <div class="full-name">IEEE Transactions on Cloud Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/tcc/">https://dblp.org/db/journals/tcc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">Integration</div>
+                    <div class="full-name">Integration, the VLSI Journal</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/integration/">http://dblp.org/db/journals/integration/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">JETTA</div>
+                    <div class="full-name">Journal of Electronic Testing-Theory and Applications</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/et">https://dblp.org/db/journals/et</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">8</div>
+                    <div class="abbr">JGC</div>
+                    <div class="full-name">The Journal of Grid computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://link.springer.com/journal/10723">http://link.springer.com/journal/10723</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">9</div>
+                    <div class="abbr">RTS</div>
+                    <div class="full-name">Real-Time Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/rts/">http://dblp.org/db/journals/rts/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">10</div>
+                    <div class="abbr">TJSC</div>
+                    <div class="full-name">The Journal of Supercomputing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tjs/">http://dblp.org/db/journals/tjs/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">11</div>
+                    <div class="abbr">TCASI</div>
+                    <div class="full-name">IEEE Transactions on Circuits and Systems I: Regular Papers</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/tcasI">https://dblp.org/db/journals/tcasI</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">12</div>
+                    <div class="abbr">CCF-THPC</div>
+                    <div class="full-name">CCF Transactions on High Performance Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ccf">CCF</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/ccfthpc">https://dblp.org/db/journals/ccfthpc</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">13</div>
+                    <div class="abbr">TSUSC</div>
+                    <div class="full-name">IEEE Transactions on Sustainable Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/tsusc">https://dblp.org/db/journals/tsusc</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- 会议部分 -->
+        <div class="header">
+            <h2>学术会议</h2>
+        </div>
+        <!-- A类会议 -->
+        <div class="category-section category-a">
+            <div class="category-header">
+                <h3>A类会议</h3>
+                <span class="category-count">10个会议</span>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">会议名称</div>
+                    <div class="full-name">会议全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">PPoPP</div>
+                    <div class="full-name">ACM SIGPLAN Symposium on Principles & Practice of Parallel Programming</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ppopp/">http://dblp.org/db/conf/ppopp/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">FAST</div>
+                    <div class="full-name">USENIX Conference on File and Storage Technologies</div>
+                    <div class="publisher"><span class="publisher-badge publisher-usenix">USENIX</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/fast/">http://dblp.org/db/conf/fast/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">DAC</div>
+                    <div class="full-name">Design Automation Conference</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/conf/dac/">https://dblp.org/db/conf/dac/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">HPCA</div>
+                    <div class="full-name">IEEE International Symposium on High Performance Computer Architecture</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/cnhpca/">http://dblp.org/db/conf/cnhpca/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">MICRO</div>
+                    <div class="full-name">IEEE/ACM International Symposium on Microarchitecture</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE/ACM</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/conf/micro">https://dblp.org/db/conf/micro</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">SC</div>
+                    <div class="full-name">International Conference for High Performance Computing, Networking, Storage,
+                        and Analysis</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/sc/">http://dblp.org/db/conf/sc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">ASPLOS</div>
+                    <div class="full-name">International Conference on Architectural Support for Programming Languages
+                        and Operating Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/asplos/">http://dblp.org/db/conf/asplos/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">8</div>
+                    <div class="abbr">ISCA</div>
+                    <div class="full-name">International Symposium on Computer Architecture</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM/IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/isca/">http://dblp.org/db/conf/isca/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">9</div>
+                    <div class="abbr">USENIX ATC</div>
+                    <div class="full-name">USENIX Annual Technical Conference</div>
+                    <div class="publisher"><span class="publisher-badge publisher-usenix">USENIX</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/usenix">http://dblp.org/db/conf/usenix</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">10</div>
+                    <div class="abbr">EuroSys</div>
+                    <div class="full-name">European Conference on Computer Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/eurosys/">http://dblp.org/db/conf/eurosys/</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- B类会议 -->
+        <div class="category-section category-b">
+            <div class="category-header">
+                <h3>B类会议</h3>
+                <span class="category-count">26个会议</span>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">会议名称</div>
+                    <div class="full-name">会议全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">SOCC</div>
+                    <div class="full-name">ACM Symposium on Cloud Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/cloud/">http://dblp.org/db/conf/cloud/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">SPAA</div>
+                    <div class="full-name">ACM Symposium on Parallelism in Algorithms and Architectures</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/spaa/">http://dblp.org/db/conf/spaa/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">PODC</div>
+                    <div class="full-name">ACM Symposium on Principles of Distributed Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/podc/">http://dblp.org/db/conf/podc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">FPGA</div>
+                    <div class="full-name">ACM/SIGDA International Symposium on Field-Programmable Gate Arrays</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/fpga/">http://dblp.org/db/conf/fpga/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">CGO</div>
+                    <div class="full-name">The International Symposium on Code Generation and Optimization</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE/ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/cgo/">http://dblp.org/db/conf/cgo/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">DATE</div>
+                    <div class="full-name">Design, Automation & Test in Europe</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE/ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/date/">http://dblp.org/db/conf/date/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">HOT CHIPS</div>
+                    <div class="full-name">Hot Chips: A Symposium on High Performance Chips</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/conf/hotchips">https://dblp.org/db/conf/hotchips</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">8</div>
+                    <div class="abbr">CLUSTER</div>
+                    <div class="full-name">IEEE International Conference on Cluster Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/conf/cluster/">https://dblp.org/db/conf/cluster/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">9</div>
+                    <div class="abbr">ICCD</div>
+                    <div class="full-name">International Conference on Computer Design</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/iccd/">http://dblp.org/db/conf/iccd/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">10</div>
+                    <div class="abbr">ICCAD</div>
+                    <div class="full-name">International Conference on Computer-Aided Design</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE/ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/iccad/">http://dblp.org/db/conf/iccad/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">11</div>
+                    <div class="abbr">ICDCS</div>
+                    <div class="full-name">IEEE International Conference on Distributed Computing Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/icdcs/">http://dblp.org/db/conf/icdcs/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">12</div>
+                    <div class="abbr">CODES+ISSS</div>
+                    <div class="full-name">International Conference on Hardware/Software Co-design and System Synthesis
+                    </div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM/IEEE</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/conf/codesisss">https://dblp.org/db/conf/codesisss</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">13</div>
+                    <div class="abbr">HiPEAC</div>
+                    <div class="full-name">International Conference on High Performance and Embedded Architectures and
+                        Compilers</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/hipeac/">http://dblp.org/db/conf/hipeac/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">14</div>
+                    <div class="abbr">SIGMETRICS</div>
+                    <div class="full-name">International Conference on Measurement and Modeling of Computer Systems
+                    </div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/sigmetrics/">http://dblp.org/db/conf/sigmetrics/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">15</div>
+                    <div class="abbr">PACT</div>
+                    <div class="full-name">International Conference on Parallel Architectures and Compilation Techniques
+                    </div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE/ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/IEEEpact/">http://dblp.org/db/conf/IEEEpact/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">16</div>
+                    <div class="abbr">ICPP</div>
+                    <div class="full-name">International Conference on Parallel Processing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/icpp/">http://dblp.org/db/conf/icpp/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">17</div>
+                    <div class="abbr">ICS</div>
+                    <div class="full-name">International Conference on Supercomputing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ics/">http://dblp.org/db/conf/ics/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">18</div>
+                    <div class="abbr">VEE</div>
+                    <div class="full-name">International Conference on Virtual Execution Environments</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/vee/">http://dblp.org/db/conf/vee/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">19</div>
+                    <div class="abbr">IPDPS</div>
+                    <div class="full-name">IEEE International Parallel & Distributed Processing Symposium</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ipps/">http://dblp.org/db/conf/ipps/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">20</div>
+                    <div class="abbr">Performance</div>
+                    <div class="full-name">International Symposium on Computer Performance, Modeling, Measurements and
+                        Evaluation</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/performance/">http://dblp.org/db/conf/performance/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">21</div>
+                    <div class="abbr">HPDC</div>
+                    <div class="full-name">The International ACM Symposium on High-Performance Parallel and Distributed
+                        Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/hpdc/">http://dblp.org/db/conf/hpdc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">22</div>
+                    <div class="abbr">ITC</div>
+                    <div class="full-name">International Test Conference</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/itc/">http://dblp.org/db/conf/itc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">23</div>
+                    <div class="abbr">LISA</div>
+                    <div class="full-name">Large Installation system Administration Conference</div>
+                    <div class="publisher"><span class="publisher-badge publisher-usenix">USENIX</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/lisa/">http://dblp.org/db/conf/lisa/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">24</div>
+                    <div class="abbr">MSST</div>
+                    <div class="full-name">Mass Storage Systems and Technologies</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/mss/">http://dblp.org/db/conf/mss/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">25</div>
+                    <div class="abbr">RTAS</div>
+                    <div class="full-name">IEEE Real-Time and Embedded Technology and ApplicationsSymposium</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/rtas/">http://dblp.org/db/conf/rtas/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">26</div>
+                    <div class="abbr">Euro-Par</div>
+                    <div class="full-name">European Conference on Parallel and Distributed Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/europar/">http://dblp.org/db/conf/europar/</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- C类会议 -->
+        <div class="category-section category-c">
+            <div class="category-header">
+                <h3>C类会议</h3>
+                <span class="category-count">26个会议</span>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">会议名称</div>
+                    <div class="full-name">会议全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">CF</div>
+                    <div class="full-name">ACM International Conference on Computing Frontiers</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/cf">http://dblp.org/db/conf/cf</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">SYSTOR</div>
+                    <div class="full-name">ACM International Systems and Storage Conference</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/systor">http://dblp.org/db/conf/systor</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">NOCS</div>
+                    <div class="full-name">ACM/IEEE International Symposium on Networks-on-Chip</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM/IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/nocs">http://dblp.org/db/conf/nocs</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">ASAP</div>
+                    <div class="full-name">IEEE International Conference on Application-Specific Systems, Architectures and Processors</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/asap">http://dblp.org/db/conf/asap</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">ASP-DAC</div>
+                    <div class="full-name">Asia and South Pacific Design Automation Conference</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM/IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/aspdac">http://dblp.org/db/conf/aspdac</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">ETS</div>
+                    <div class="full-name">IEEE European Test Symposium</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ets/">http://dblp.org/db/conf/ets/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">FPL</div>
+                    <div class="full-name">International Conference on Field-Programmable Logic and Applications</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/fpl/">http://dblp.org/db/conf/fpl/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">8</div>
+                    <div class="abbr">FCCM</div>
+                    <div class="full-name">IEEE Symposium on Field-Programmable Custom Computing Machines</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/fccm/">http://dblp.org/db/conf/fccm/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">9</div>
+                    <div class="abbr">GLSVLSI</div>
+                    <div class="full-name">Great Lakes Symposium on VLSI</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM/IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/glvlsi/">http://dblp.org/db/conf/glvlsi/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">10</div>
+                    <div class="abbr">ATS</div>
+                    <div class="full-name">IEEE Asian Test Symposium</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ats/">http://dblp.org/db/conf/ats/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">11</div>
+                    <div class="abbr">HPCC</div>
+                    <div class="full-name">IEEE International Conference on High Performance Computing and
+                        Communications</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/hpcc/">http://dblp.org/db/conf/hpcc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">12</div>
+                    <div class="abbr">HiPC</div>
+                    <div class="full-name">IEEE International Conference on High Performance Computing, Data and
+                        Analytics</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE/ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/hipc">http://dblp.org/db/conf/hipc</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">13</div>
+                    <div class="abbr">MASCOTS</div>
+                    <div class="full-name">International Symposium on Modeling, Analysis, andSimulation of Computer and
+                        Telecommunication Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/mascots/">http://dblp.org/db/conf/mascots/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">14</div>
+                    <div class="abbr">ISPA</div>
+                    <div class="full-name">IEEE International Symposium on Parallel and Distributed Processing with
+                        Applications</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ispa/">http://dblp.org/db/conf/ispa/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">15</div>
+                    <div class="abbr">CCGRID</div>
+                    <div class="full-name">IEEE/ACM International Symposium on Cluster, Cloud and Grid Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM/IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ccgrid/">http://dblp.org/db/conf/ccgrid/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">16</div>
+                    <div class="abbr">NPC</div>
+                    <div class="full-name">IFIP International Conference on Network and Parallel Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/npc/">http://dblp.org/db/conf/npc/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">17</div>
+                    <div class="abbr">ICA3PP</div>
+                    <div class="full-name">International Conference on Algorithms and Architectures for Parallel
+                        Processing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ica3pp/">http://dblp.org/db/conf/ica3pp/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">18</div>
+                    <div class="abbr">CASES</div>
+                    <div class="full-name">International Conference on Compilers, Architectures, and Synthesis for
+                        Embedded Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/cases">http://dblp.org/db/conf/cases</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">19</div>
+                    <div class="abbr">FPT</div>
+                    <div class="full-name">International Conference on Field-Programmable Technology</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/fpt/">http://dblp.org/db/conf/fpt/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">20</div>
+                    <div class="abbr">ICPADS</div>
+                    <div class="full-name">International Conference on Parallel and Distributed Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/icpads/">http://dblp.org/db/conf/icpads/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">21</div>
+                    <div class="abbr">ISCAS</div>
+                    <div class="full-name">IEEE International Symposium on Circuits and Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/iscas/">http://dblp.org/db/conf/iscas/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">22</div>
+                    <div class="abbr">ISLPED</div>
+                    <div class="full-name">International Symposium on Low Power Electronics and Design</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM/IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/islped/">http://dblp.org/db/conf/islped/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">23</div>
+                    <div class="abbr">ISPD</div>
+                    <div class="full-name">International Symposium on Physical Design</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ispd/">http://dblp.org/db/conf/ispd/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">24</div>
+                    <div class="abbr">HOTI</div>
+                    <div class="full-name">IEEE Symposium on High-Performance Interconnects</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/hoti/">http://dblp.org/db/conf/hoti/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">25</div>
+                    <div class="abbr">VTS</div>
+                    <div class="full-name">IEEE VLSI Test Symposium</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/vts/">http://dblp.org/db/conf/vts/</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="serial">26</div>
+                    <div class="abbr">ITC-Asia</div>
+                    <div class="full-name">International Test Conference in Asia</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/conf/itc-asia">https://dblp.org/db/conf/itc-asia</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

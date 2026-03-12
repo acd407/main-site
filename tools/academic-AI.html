@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCF推荐学术期刊与会议</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        .header h2 {
+            color: #3498db;
+            font-weight: 500;
+            font-size: 1.4rem;
+        }
+
+        .category-section {
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .category-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-header {
+            padding: 15px 20px;
+            color: white;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .category-header h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .category-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* A类样式 */
+        .category-a .category-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        /* B类样式 */
+        .category-b .category-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        /* C类样式 */
+        .category-c .category-header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .publication-list {
+            padding: 0;
+        }
+
+        .publication-list li {
+            list-style: none;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            transition: background 0.2s;
+        }
+
+        .publication-list li:hover {
+            background: #f9f9f9;
+        }
+
+        .publication-list li.header-row {
+            font-weight: bold;
+            background: #f8f9fa;
+            color: #2c3e50;
+        }
+
+        .publication-list li:last-child {
+            border-bottom: none;
+        }
+
+        .publication-list li div {
+            padding: 5px 10px;
+        }
+
+        .serial {
+            width: 5%;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .abbr {
+            width: 10%;
+            font-weight: 600;
+            color: #3498db;
+        }
+
+        .full-name {
+            width: 35%;
+        }
+
+        .publisher {
+            width: 15%;
+            text-align: center;
+        }
+
+        .url {
+            width: 35%;
+        }
+
+        .url a {
+            color: #3498db;
+            text-decoration: none;
+            word-break: break-all;
+            transition: color 0.2s;
+        }
+
+        .url a:hover {
+            color: #e74c3c;
+            text-decoration: underline;
+        }
+
+        .publisher-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .publisher-ieee {
+            background: #0066b3;
+        }
+
+        .publisher-elsevier {
+            background: #ff6d00;
+        }
+
+        .publisher-springer {
+            background: #009688;
+        }
+
+        .publisher-acm {
+            background: #0081c2;
+        }
+
+        .publisher-mit {
+            background: #a31f34;
+        }
+
+        .publisher-aaai {
+            background: #ff6b35;
+        }
+
+        .publisher-american-speech {
+            background: #654ea3;
+        }
+
+        .publisher-association-computational {
+            background: #4a90e2;
+        }
+
+        .publisher-acl {
+            background: #a73c3c;
+        }
+
+        .publisher-auai {
+            background: #e74c3c;
+        }
+
+        .publisher-british-machine {
+            background: #8e44ad;
+        }
+
+        .publisher-cambridge {
+            background: #a33e2e;
+        }
+
+        .publisher-iet {
+            background: #e67e22;
+        }
+
+        .publisher-ios {
+            background: #2980b9;
+        }
+
+        .publisher-jmlr {
+            background: #16a085;
+        }
+
+        .publisher-morgan {
+            background: #c0392b;
+        }
+
+        .publisher-taylor {
+            background: #e84393;
+        }
+
+        .publisher-wiley {
+            background: #0797b0;
+        }
+
+        .publisher-blackwell {
+            background: #333333;
+        }
+
+        .publisher-world-scientific {
+            background: #0066cc;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+
+            .serial,
+            .abbr,
+            .full-name,
+            .publisher,
+            .url {
+                width: 100%;
+                text-align: left;
+                margin-bottom: 5px;
+            }
+
+            .publication-list li.header-row {
+                display: none;
+            }
+
+            .publication-list li {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .publisher {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header h2 {
+                font-size: 1.2rem;
+            }
+
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .category-count {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>中国计算机学会推荐国际学术刊物与会议</h1>
+            <h2>人工智能</h2>
+        </div>
+        <!-- 期刊部分 -->
+        <div class="header">
+            <h2>学术期刊</h2>
+        </div>
+        <!-- A类期刊 -->
+        <div class="category-section category-a">
+            <div class="category-header">
+                <h3>A类期刊</h3>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">刊物名称</div>
+                    <div class="full-name">刊物全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">AI</div>
+                    <div class="full-name">Artificial Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ai/">http://dblp.org/db/journals/ai/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">TPAMI</div>
+                    <div class="full-name">IEEE Transactions on Pattern Analysis and Machine Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/pami/">http://dblp.org/db/journals/pami/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">IJCV</div>
+                    <div class="full-name">International Journal of Computer Vision</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ijcv/">http://dblp.org/db/journals/ijcv/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">JMLR</div>
+                    <div class="full-name">Journal of Machine Learning Research</div>
+                    <div class="publisher"><span class="publisher-badge publisher-mit">MIT Press</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/jmlr/">http://dblp.org/db/journals/jmlr/</a>
+                    </div>
+
+                </li>
+
+            </ul>
+        </div>
+        <!-- B类期刊 -->
+        <div class="category-section category-b">
+            <div class="category-header">
+                <h3>B类期刊</h3>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">刊物名称</div>
+                    <div class="full-name">刊物全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">TAP</div>
+                    <div class="full-name">ACM Transactions on Applied Perception</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tap/">http://dblp.org/db/journals/tap/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">AAMAS</div>
+                    <div class="full-name">Autonomous Agents and Multi-Agent Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/aamas/">http://dblp.org/db/journals/aamas/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Computational Linguistics</div>
+                    <div class="publisher"><span class="publisher-badge publisher-mit">MIT Press</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/coling/">http://dblp.org/db/journals/coling/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">CVIU</div>
+                    <div class="full-name">Computer Vision and Image Understanding</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/cviu/">http://dblp.org/db/journals/cviu/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">DKE</div>
+                    <div class="full-name">Data & Knowledge Engineering</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/dke">http://dblp.org/db/journals/dke</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Evolutionary Computation</div>
+                    <div class="publisher"><span class="publisher-badge publisher-mit">MIT Press</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ec/">http://dblp.org/db/journals/ec/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">TAC</div>
+                    <div class="full-name">IEEE Transactions on Affective Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/taffco/">http://dblp.org/db/journals/taffco/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">8</div>
+                    <div class="abbr">TASLP</div>
+                    <div class="full-name">IEEE/ACM Transactions on Audio, Speech and Language Processing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/taslp/">http://dblp.org/db/journals/taslp/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">9</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">IEEE Transactions on Cybernetics</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tcyb/">http://dblp.org/db/journals/tcyb/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">10</div>
+                    <div class="abbr">TEC</div>
+                    <div class="full-name">IEEE Transactions on Evolutionary Computation</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tec/">http://dblp.org/db/journals/tec/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">11</div>
+                    <div class="abbr">TFS</div>
+                    <div class="full-name">IEEE Transactions on Fuzzy Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tfs/">http://dblp.org/db/journals/tfs/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">12</div>
+                    <div class="abbr">TNNLS</div>
+                    <div class="full-name">IEEE Transactions on Neural Networks and learning systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tnn/">http://dblp.org/db/journals/tnn/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">13</div>
+                    <div class="abbr">IJAR</div>
+                    <div class="full-name">International Journal of Approximate Reasoning</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ijar/">http://dblp.org/db/journals/ijar/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">14</div>
+                    <div class="abbr">JAIR</div>
+                    <div class="full-name">Journal of Artificial Intelligence Research</div>
+                    <div class="publisher"><span class="publisher-badge publisher-aaai">AAAI</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/jair">http://dblp.org/db/journals/jair</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">15</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Journal of Automated Reasoning</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/jar/">http://dblp.org/db/journals/jar/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">16</div>
+                    <div class="abbr">JSLHR</div>
+                    <div class="full-name">Journal of Speech, Language, and Hearing Research</div>
+                    <div class="publisher"><span class="publisher-badge publisher-american-speech">American
+                            Speech-Language Hearing Association</span></div>
+                    <div class="url"><a href="http://jslhr.pubs.asha.org/">http://jslhr.pubs.asha.org/</a></div>
+
+                </li>
+                <li>
+                    <div class="serial">17</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Machine Learning</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ml/">http://dblp.org/db/journals/ml/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">18</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Neural Computation</div>
+                    <div class="publisher"><span class="publisher-badge publisher-mit">MIT Press</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/neco/">http://dblp.org/db/journals/neco/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">19</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Neural Networks</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/nn/">http://dblp.org/db/journals/nn/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">20</div>
+                    <div class="abbr">PR</div>
+                    <div class="full-name">Pattern Recognition</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/par/">http://dblp.org/db/conf/par/</a></div>
+
+                </li>
+                <li>
+                    <div class="serial">21</div>
+                    <div class="abbr">TACL</div>
+                    <div class="full-name">Transactions of the Association for Computational Linguistics</div>
+                    <div class="publisher"><span class="publisher-badge publisher-association-computational">The
+                            Association for Computational Linguistics</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/tacl">https://dblp.org/db/journals/tacl</a>
+                    </div>
+
+                </li>
+
+            </ul>
+        </div>
+        <!-- C类期刊 -->
+        <div class="category-section category-c">
+            <div class="category-header">
+                <h3>C类期刊</h3>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">刊物名称</div>
+                    <div class="full-name">刊物全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">TALLIP</div>
+                    <div class="full-name">ACM Transactions on Asian and Low-Resource Language Information Processing
+                    </div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/talip/">http://dblp.org/db/journals/talip/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Applied Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/apin/">http://dblp.org/db/journals/apin/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">AIM</div>
+                    <div class="full-name">Artificial Intelligence in Medicine</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/artmed/">http://dblp.org/db/journals/artmed/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Artificial Life</div>
+                    <div class="publisher"><span class="publisher-badge publisher-mit">MIT Press</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/alife/">http://dblp.org/db/journals/alife/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Computational Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-wiley">Wiley</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ci/">http://dblp.org/db/journals/ci/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Computer Speech & Language</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/csl/">http://dblp.org/db/journals/csl/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Connection Science</div>
+                    <div class="publisher"><span class="publisher-badge publisher-taylor">Taylor & Francis</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/connection/">http://dblp.org/db/journals/connection/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">8</div>
+                    <div class="abbr">DSS</div>
+                    <div class="full-name">Decision Support Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/dss/">http://dblp.org/db/journals/dss/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">9</div>
+                    <div class="abbr">EAAI</div>
+                    <div class="full-name">Engineering Applications of Artificial Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/eaai/">http://dblp.org/db/journals/eaai/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">10</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Expert Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-blackwell">Blackwell/Wiley</span>
+                    </div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/es/">http://dblp.org/db/journals/es/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">11</div>
+                    <div class="abbr">ESWA</div>
+                    <div class="full-name">Expert Systems with Applications</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/eswa/">http://dblp.org/db/journals/eswa/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">12</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Fuzzy Sets and Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="-http://dblp.org/db/journals/fss/">-http://dblp.org/db/journals/fss/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">13</div>
+                    <div class="abbr">TG</div>
+                    <div class="full-name">IEEE Transactions on Games</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/tciaig/">http://dblp.org/db/journals/tciaig/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">14</div>
+                    <div class="abbr">IET-CVI</div>
+                    <div class="full-name">IET Computer Vision</div>
+                    <div class="publisher"><span class="publisher-badge publisher-iet">IET</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/iet-cvi">https://dblp.org/db/journals/iet-cvi</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">15</div>
+                    <div class="abbr">--</div>
+                    <div class="full-name">IET Signal Processing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-iet">IET</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/iet-spr">https://dblp.org/db/journals/iet-spr</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">16</div>
+                    <div class="abbr">IVC</div>
+                    <div class="full-name">Image and Vision Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ivc/">http://dblp.org/db/journals/ivc/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">17</div>
+                    <div class="abbr">IDA</div>
+                    <div class="full-name">Intelligent Data Analysis</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ida/">http://dblp.org/db/journals/ida/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">18</div>
+                    <div class="abbr">IJCIA</div>
+                    <div class="full-name">International Journal of Computational Intelligence and Applications</div>
+                    <div class="publisher"><span class="publisher-badge publisher-world-scientific">World
+                            Scientific</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ijcia/">http://dblp.org/db/journals/ijcia/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">19</div>
+                    <div class="abbr">IJIS</div>
+                    <div class="full-name">International Journal of Intelligent Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-wiley">Wiley</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ijis/">http://dblp.org/db/journals/ijis/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">20</div>
+                    <div class="abbr">IJNS</div>
+                    <div class="full-name">International Journal of Neural Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-world-scientific">World
+                            Scientific</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ijns/">http://dblp.org/db/journals/ijns/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">21</div>
+                    <div class="abbr">IJPRAI</div>
+                    <div class="full-name">International Journal of Pattern Recognition and Artificial Intelligence
+                    </div>
+                    <div class="publisher"><span class="publisher-badge publisher-world-scientific">World
+                            Scientific</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ijprai/">http://dblp.org/db/journals/ijprai/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">22</div>
+                    <div class="abbr">IJUFKS</div>
+                    <div class="full-name">International Journal of Uncertainty,Fuzziness and Knowledge-Based Systems
+                    </div>
+                    <div class="publisher"><span class="publisher-badge publisher-world-scientific">World
+                            Scientific</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/ijufks/">https://dblp.org/db/journals/ijufks/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">23</div>
+                    <div class="abbr">IJDAR</div>
+                    <div class="full-name">International Journal on Document Analysis and Recognition</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ijdar/">http://dblp.org/db/journals/ijdar/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">24</div>
+                    <div class="abbr">JETAI</div>
+                    <div class="full-name">Journal of Experimental and Theoretical Artificial Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-taylor">Taylor & Francis</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/jetai/">http://dblp.org/db/journals/jetai/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">25</div>
+                    <div class="abbr">KBS</div>
+                    <div class="full-name">Knowledge-Based Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/kbs/">http://dblp.org/db/journals/kbs/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">26</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Machine Translation</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/mt/">http://dblp.org/db/journals/mt/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">27</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Machine Vision and Applications</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/mva/">http://dblp.org/db/journals/mva/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">28</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Natural Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/nc/">http://dblp.org/db/journals/nc/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">29</div>
+                    <div class="abbr">NLE</div>
+                    <div class="full-name">Natural Language Engineering</div>
+                    <div class="publisher"><span class="publisher-badge publisher-cambridge">Cambridge University</span>
+                    </div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/nle/">http://dblp.org/db/journals/nle/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">30</div>
+                    <div class="abbr">NCA</div>
+                    <div class="full-name">Neural Computing and Applications</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/nca/">http://dblp.org/db/journals/nca/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">31</div>
+                    <div class="abbr">NPL</div>
+                    <div class="full-name">Neural Processing Letters</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/npl/">http://dblp.org/db/journals/npl/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">32</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Neurocomputing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/ijon/">http://dblp.org/db/journals/ijon/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">33</div>
+                    <div class="abbr">PAA</div>
+                    <div class="full-name">Pattern Analysis and Applications</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/paa/">http://dblp.org/db/journals/paa/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">34</div>
+                    <div class="abbr">PRL</div>
+                    <div class="full-name">Pattern Recognition Letters</div>
+                    <div class="publisher"><span class="publisher-badge publisher-elsevier">Elsevier</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/prl/">http://dblp.org/db/journals/prl/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">35</div>
+                    <div class="abbr">-</div>
+                    <div class="full-name">Soft Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/soco/">http://dblp.org/db/journals/soco/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">36</div>
+                    <div class="abbr">WI</div>
+                    <div class="full-name">Web Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ios">IOS Press</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/journals/wias/">http://dblp.org/db/journals/wias/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">37</div>
+                    <div class="abbr">TIIS</div>
+                    <div class="full-name">ACM Transactions on Interactive Intelligent Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/journals/tiis">https://dblp.org/db/journals/tiis</a>
+                    </div>
+
+                </li>
+
+            </ul>
+
+        </div>
+        <!-- 会议部分 -->
+        <div class="header">
+            <h2>学术会议</h2>
+        </div>
+        <!-- A类会议 -->
+        <div class="category-section category-a">
+            <div class="category-header">
+                <h3>A类会议</h3>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">会议名称</div>
+                    <div class="full-name">会议全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">AAAI</div>
+                    <div class="full-name">AAAI Conference on Artificial Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-aaai">AAAI</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/aaai/">http://dblp.org/db/conf/aaai/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">NeurIPS</div>
+                    <div class="full-name">Conference on Neural Information Processing Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-mit">MIT Press</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/nips/">http://dblp.org/db/conf/nips/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">ACL</div>
+                    <div class="full-name">Annual Meeting of the Association for Computational Linguistics</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acl">ACL</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/acl/">http://dblp.org/db/conf/acl/</a></div>
+
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">CVPR</div>
+                    <div class="full-name">IEEE/CVF Computer Vision and Pattern Recognition Conference</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/cvpr/">http://dblp.org/db/conf/cvpr/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">ICCV</div>
+                    <div class="full-name">International Conference on Computer Vision</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/iccv/">http://dblp.org/db/conf/iccv/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">ICML</div>
+                    <div class="full-name">International Conference on Machine Learning</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/icml/">http://dblp.org/db/conf/icml/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">IJCAI</div>
+                    <div class="full-name">International Joint Conference on Artificial Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-morgan">Morgan Kaufmann</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ijcai/">http://dblp.org/db/conf/ijcai/</a>
+                    </div>
+
+                </li>
+
+            </ul>
+        </div>
+        <!-- B类会议 -->
+        <div class="category-section category-b">
+            <div class="category-header">
+                <h3>B类会议</h3>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">会议名称</div>
+                    <div class="full-name">会议全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">COLT</div>
+                    <div class="full-name">Annual Conference on Computational Learning Theory</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/colt/">http://dblp.org/db/conf/colt/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">EMNLP</div>
+                    <div class="full-name">Conference on Empirical Methods in Natural Language Processing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acl">ACL</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/emnlp/">http://dblp.org/db/conf/emnlp/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">ECAI</div>
+                    <div class="full-name">European Conference on Artificial Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ios">IOS Press</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ecai/">http://dblp.org/db/conf/ecai/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">ECCV</div>
+                    <div class="full-name">European Conference on Computer Vision</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/eccv/">http://dblp.org/db/conf/eccv/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">ICRA</div>
+                    <div class="full-name">IEEE International Conference on Robotics and Automation</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/icra/">http://dblp.org/db/conf/icra/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">ICAPS</div>
+                    <div class="full-name">International Conference on Automated Planning and Scheduling</div>
+                    <div class="publisher"><span class="publisher-badge publisher-aaai">AAAI</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/aips/">http://dblp.org/db/conf/aips/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">ICCBR</div>
+                    <div class="full-name">International Conference on Case-Based Reasoning</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/iccbr/">http://dblp.org/db/conf/iccbr/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">8</div>
+                    <div class="abbr">COLING</div>
+                    <div class="full-name">International Conference on Computational Linguistics</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/coling/">http://dblp.org/db/conf/coling/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">9</div>
+                    <div class="abbr">KR</div>
+                    <div class="full-name">International Conference on Principles of Knowledge Representation and
+                        Reasoning</div>
+                    <div class="publisher"><span class="publisher-badge publisher-morgan">Morgan Kaufmann</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/kr/">http://dblp.org/db/conf/kr/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">10</div>
+                    <div class="abbr">UAI</div>
+                    <div class="full-name">Conference on Uncertainty in ArtificialIntelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-auai">AUAI</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/uai/">http://dblp.org/db/conf/uai/</a></div>
+
+                </li>
+                <li>
+                    <div class="serial">11</div>
+                    <div class="abbr">AAMAS</div>
+                    <div class="full-name">International Joint Conference on Autonomous Agents and Multi-agent Systems
+                    </div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/atal">http://dblp.org/db/conf/atal</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">12</div>
+                    <div class="abbr">PPSN</div>
+                    <div class="full-name">Parallel Problem Solving from Nature</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ppsn/">http://dblp.org/db/conf/ppsn/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">13</div>
+                    <div class="abbr">NAACL</div>
+                    <div class="full-name">North American Chapter of the Associationfor Computational Linguistics</div>
+                    <div class="publisher"><span class="publisher-badge publisher-association-computational">The
+                            Association for Computational Linguistics</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/naacl/">http://dblp.org/db/conf/naacl/</a>
+                    </div>
+
+                </li>
+
+            </ul>
+        </div>
+        <!-- C类会议 -->
+        <div class="category-section category-c">
+            <div class="category-header">
+                <h3>C类会议</h3>
+            </div>
+            <ul class="publication-list">
+                <li class="header-row">
+                    <div class="serial">序号</div>
+                    <div class="abbr">会议名称</div>
+                    <div class="full-name">会议全称</div>
+                    <div class="publisher">出版社</div>
+                    <div class="url">地址</div>
+                </li>
+                <li>
+                    <div class="serial">1</div>
+                    <div class="abbr">AISTATS</div>
+                    <div class="full-name">International Conference on Artificial Intelligence and Statistics</div>
+                    <div class="publisher"><span class="publisher-badge publisher-jmlr">JMLR</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/aistats/">http://dblp.org/db/conf/aistats/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">2</div>
+                    <div class="abbr">ACCV</div>
+                    <div class="full-name">Asian Conference on Computer Vision</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/accv/">http://dblp.org/db/conf/accv/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">3</div>
+                    <div class="abbr">ACML</div>
+                    <div class="full-name">Asian Conference on Machine Learning</div>
+                    <div class="publisher"><span class="publisher-badge publisher-jmlr">JMLR</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/acml/">http://dblp.org/db/conf/acml/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">4</div>
+                    <div class="abbr">BMVC</div>
+                    <div class="full-name">British Machine Vision Conference</div>
+                    <div class="publisher"><span class="publisher-badge publisher-british-machine">British Machine
+                            Vision Association</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/bmvc/">http://dblp.org/db/conf/bmvc/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">5</div>
+                    <div class="abbr">NLPCC</div>
+                    <div class="full-name">CCF International Conference on Natural Language Processing and Chinese
+                        Computing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="https://dblp.org/db/conf/nlpcc/">https://dblp.org/db/conf/nlpcc/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">6</div>
+                    <div class="abbr">CoNLL</div>
+                    <div class="full-name">Conference on Computational Natural Language Learning</div>
+                    <div class="publisher"><span class="publisher-badge publisher-association-computational">The
+                            Association for Computational Linguistics</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/conll">http://dblp.org/db/conf/conll</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">7</div>
+                    <div class="abbr">GECCO</div>
+                    <div class="full-name">Genetic and Evolutionary Computation Conference</div>
+                    <div class="publisher"><span class="publisher-badge publisher-acm">ACM</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/gecco/">http://dblp.org/db/conf/gecco/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">8</div>
+                    <div class="abbr">ICTAI</div>
+                    <div class="full-name">IEEE International Conference on Tools with Artificial Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ictai/">http://dblp.org/db/conf/ictai/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">9</div>
+                    <div class="abbr">IROS</div>
+                    <div class="full-name">IEEE\RSJ International Conference on Intelligent Robots and Systems</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/iros/">http://dblp.org/db/conf/iros/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">10</div>
+                    <div class="abbr">ALT</div>
+                    <div class="full-name">International Conference on Algorithmic Learning Theory</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/alt/">http://dblp.org/db/conf/alt/</a></div>
+
+                </li>
+                <li>
+                    <div class="serial">11</div>
+                    <div class="abbr">ICANN</div>
+                    <div class="full-name">International Conference on Artificial Neural Networks</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/icann/">http://dblp.org/db/conf/icann/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">12</div>
+                    <div class="abbr">FG</div>
+                    <div class="full-name">IEEE International Conference on AutomaticFace and Gesture Recognition</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/fgr/">http://dblp.org/db/conf/fgr/</a></div>
+
+                </li>
+                <li>
+                    <div class="serial">13</div>
+                    <div class="abbr">ICDAR</div>
+                    <div class="full-name">International Conference on Document Analysis and Recognition</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/icdar/">http://dblp.org/db/conf/icdar/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">14</div>
+                    <div class="abbr">ILP</div>
+                    <div class="full-name">International Conference on Inductive Logic Programming</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ilp/">http://dblp.org/db/conf/ilp/</a></div>
+
+                </li>
+                <li>
+                    <div class="serial">15</div>
+                    <div class="abbr">KSEM</div>
+                    <div class="full-name">International conference on Knowledge Science,Engineering and Management
+                    </div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ksem/">http://dblp.org/db/conf/ksem/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">16</div>
+                    <div class="abbr">ICONIP</div>
+                    <div class="full-name">International Conference on Neural Information Processing</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/iconip/">http://dblp.org/db/conf/iconip/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">17</div>
+                    <div class="abbr">ICPR</div>
+                    <div class="full-name">International Conference on Pattern Recognition</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/icpr/">http://dblp.org/db/conf/icpr/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">18</div>
+                    <div class="abbr">IJCB</div>
+                    <div class="full-name">International Joint Conference onBiometrics</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/icb/">http://dblp.org/db/conf/icb/</a></div>
+
+                </li>
+                <li>
+                    <div class="serial">19</div>
+                    <div class="abbr">IJCNN</div>
+                    <div class="full-name">International Joint Conference on Neural Networks</div>
+                    <div class="publisher"><span class="publisher-badge publisher-ieee">IEEE</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/ijcnn/">http://dblp.org/db/conf/ijcnn/</a>
+                    </div>
+
+                </li>
+                <li>
+                    <div class="serial">20</div>
+                    <div class="abbr">PRICAI</div>
+                    <div class="full-name">Pacific Rim International Conference on Artificial Intelligence</div>
+                    <div class="publisher"><span class="publisher-badge publisher-springer">Springer</span></div>
+                    <div class="url"><a
+                            href="http://dblp.org/db/conf/pricai/">http://dblp.org/db/conf/pricai/</a>
+                    </div>
+
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

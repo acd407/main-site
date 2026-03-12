@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification</title>
+    <script>
+        function showNotification() {
+            if (!("Notification" in window)) {
+                alert("This browser does not support desktop notification");
+            } else if (Notification.permission === "granted") {
+                var notification = new Notification("Notification Title", {
+                    body: "This is a notification message. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                });
+            } else if (Notification.permission !== 'denied') {
+                Notification.requestPermission().then(function (permission) {
+                    if (permission === "granted") {
+                        var notification = new Notification("Notification Title", {
+                            body: "This is a notification message. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                        });
+                    }
+                });
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <button onclick="showNotification()">Show Notification</button>
+
+</body>
+
+</html>

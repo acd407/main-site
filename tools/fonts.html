@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>系统字体查看器 - 分类加载版</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 2em;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .controls {
+            margin-bottom: 1em;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+
+        #previewText {
+            width: 300px;
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* 分类标签样式 */
+        .category-tabs {
+            display: flex;
+            gap: 5px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 8px 16px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .category-tab:hover {
+            background: #e0e0e0;
+        }
+
+        .category-tab.active {
+            background: #007cba;
+            color: white;
+            border-color: #007cba;
+        }
+
+        .category-tab.loading {
+            background: #fff3cd;
+            color: #856404;
+            border-color: #ffeaa7;
+        }
+
+        /* 字体列表样式 */
+        #fontList {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .font-item {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .font-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #0066cc;
+        }
+
+        .font-style {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .font-file {
+            color: #888;
+            font-size: 0.8em;
+            font-family: monospace;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+
+        .font-preview {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        .font-sample {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .loading {
+            color: #888;
+            font-style: italic;
+        }
+
+        .error {
+            color: #d00;
+            background: #fee;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        #refreshBtn {
+            padding: 8px 16px;
+            background: #007cba;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #refreshBtn:hover {
+            background: #005a87;
+        }
+
+        #refreshBtn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* 分类信息 */
+        .category-info {
+            margin: 10px 0;
+            padding: 10px;
+            background: #e7f3ff;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>系统字体查看器</h1>
+    <div class="controls">
+        <label for="previewText">预览文字：</label>
+        <input type="text" id="previewText" value="Hello World! 你好，世界！123 ABC abc" />
+        <button id="refreshBtn">刷新字体列表</button>
+    </div>
+
+    <div id="categoryTabs" class="category-tabs"></div>
+    <div id="categoryInfo" class="category-info"></div>
+    <div id="fontList">
+        <div class="loading">请选择字体分类...</div>
+    </div>
+
+    <script>
+        // 获取 DOM 元素
+        const previewTextEl = document.getElementById('previewText');
+        const fontListEl = document.getElementById('fontList');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const categoryTabsEl = document.getElementById('categoryTabs');
+        const categoryInfoEl = document.getElementById('categoryInfo');
+
+        // API 端点
+        const FONTS_API_URL = '/tools/fonts.sh';
+
+        // 字体分类配置
+        const FONT_CATEGORIES = {
+            'all': {
+                name: '全部字体',
+                filter: () => true,
+                description: '显示所有可用字体'
+            },
+            'chinese': {
+                name: '中文字体',
+                filter: font => font.name.match(/[\\u4e00-\\u9fff]|Sim|Fang|Kai|Hei|YaHei|PingFang|Hiragino|WenQuanYi|思源|方正|华文|宋体|黑体|楷体|仿宋/i),
+                description: '专门用于中文显示的字体'
+            },
+            'english': {
+                name: '英文字体',
+                filter: font => !font.name.match(/[\\u4e00-\\u9fff]|Sim|Fang|Kai|Hei|YaHei|PingFang|Hiragino|WenQuanYi|思源|方正|华文|宋体|黑体|楷体|仿宋/i) &&
+                    font.name.match(/^[A-Za-z\\s]/),
+                description: '主要用于英文显示的字体'
+            },
+            'monospace': {
+                name: '等宽字体',
+                filter: font => font.name.match(/mono|console|terminal|courier|fix|等宽|终端|控制台|Terminus|Consolas|Menlo|Monaco/i),
+                description: '每个字符宽度相同的字体，适合编程'
+            },
+            'serif': {
+                name: '衬线字体',
+                filter: font => font.name.match(/serif|times|palatino|garamond|georgia|宋体|明体|衬线/i),
+                description: '有装饰性衬线的字体，适合正文阅读'
+            },
+            'sans-serif': {
+                name: '无衬线字体',
+                filter: font => font.name.match(/sans|arial|helvetica|verdana|tahoma|calibri|roboto|open sans|lato|黑体|微软雅黑/i),
+                description: '无装饰性衬线的字体，现代简洁'
+            },
+            'bold': {
+                name: '粗体字体',
+                filter: font => font.style && font.style.match(/bold|black|heavy|粗体|粗|黑体/i),
+                description: '粗体或黑体字重'
+            },
+            'italic': {
+                name: '斜体字体',
+                filter: font => font.style && font.style.match(/italic|oblique|斜体|倾斜/i),
+                description: '斜体或倾斜样式'
+            }
+        };
+
+        // 存储字体数据和状态
+        let allFontData = [];
+        let loadedCategories = new Set();
+        let currentCategory = 'all';
+
+        // 从 API 获取所有字体数据
+        async function fetchAllFonts() {
+            try {
+                fontListEl.innerHTML = '<div class="loading">正在加载字体数据...</div>';
+                refreshBtn.disabled = true;
+                updateCategoryInfo('正在加载字体数据...');
+
+                const response = await fetch(FONTS_API_URL);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                allFontData = await response.json();
+                console.log('获取到字体数据:', allFontData);
+
+                // 初始化分类标签
+                initCategoryTabs();
+                refreshBtn.disabled = false;
+
+            } catch (error) {
+                console.error('获取字体列表失败:', error);
+                fontListEl.innerHTML = `
+                    <div class="error">
+                        <strong>加载失败:</strong> ${error.message}<br>
+                        <button onclick="fetchAllFonts()" style="margin-top: 10px;">重试</button>
+                    </div>
+                `;
+                refreshBtn.disabled = false;
+                updateCategoryInfo('数据加载失败');
+            }
+        }
+
+        // 初始化分类标签
+        function initCategoryTabs() {
+            categoryTabsEl.innerHTML = '';
+
+            Object.keys(FONT_CATEGORIES).forEach(categoryKey => {
+                const tab = document.createElement('div');
+                tab.className = 'category-tab';
+                tab.textContent = FONT_CATEGORIES[categoryKey].name;
+                tab.dataset.category = categoryKey;
+
+                tab.addEventListener('click', () => {
+                    switchCategory(categoryKey);
+                });
+
+                categoryTabsEl.appendChild(tab);
+            });
+
+            // 默认选择全部分类
+            switchCategory('all');
+        }
+
+        // 切换分类
+        async function switchCategory(categoryKey) {
+            // 更新标签状态
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active', 'loading');
+            });
+
+            const currentTab = document.querySelector(`[data-category="${categoryKey}"]`);
+            currentTab.classList.add('active');
+
+            currentCategory = categoryKey;
+            const category = FONT_CATEGORIES[categoryKey];
+
+            // 更新分类信息
+            updateCategoryInfo(category.description);
+
+            // 显示加载状态
+            if (!loadedCategories.has(categoryKey)) {
+                currentTab.classList.add('loading');
+                fontListEl.innerHTML = '<div class="loading">正在加载该分类字体...</div>';
+            }
+
+            // 过滤字体数据
+            const filteredFonts = allFontData.filter(category.filter);
+
+            // 如果需要加载字体文件
+            if (!loadedCategories.has(categoryKey) && filteredFonts.length > 0) {
+                await loadCategoryFonts(categoryKey, filteredFonts);
+            }
+
+            // 渲染字体列表
+            renderFontList(filteredFonts, previewTextEl.value);
+
+            // 更新标签状态
+            currentTab.classList.remove('loading');
+        }
+
+        // 加载分类字体文件
+        async function loadCategoryFonts(categoryKey, fonts) {
+            if (!('fonts' in document)) {
+                console.log('浏览器不支持动态字体加载');
+                loadedCategories.add(categoryKey);
+                return;
+            }
+
+            try {
+                const loadPromises = fonts.map(font =>
+                    loadFont(font.file, font.name)
+                );
+
+                await Promise.allSettled(loadPromises);
+                loadedCategories.add(categoryKey);
+                console.log(`分类 "${categoryKey}" 字体加载完成`);
+            } catch (error) {
+                console.error(`分类 "${categoryKey}" 字体加载失败:`, error);
+            }
+        }
+
+        // 动态加载单个字体
+        function loadFont(fontFile, fontName) {
+            return new Promise((resolve, reject) => {
+                // 检查字体是否已加载
+                if (document.fonts.check(`12px "${fontName}"`)) {
+                    resolve();
+                    return;
+                }
+
+                const fontFace = new FontFace(fontName, `url(file://${fontFile})`);
+
+                fontFace.load().then(loadedFace => {
+                    document.fonts.add(loadedFace);
+                    console.log(`字体加载成功: ${fontName}`);
+                    resolve();
+                }).catch(error => {
+                    console.warn(`字体加载失败 ${fontName}:`, error);
+                    resolve(); // 即使失败也继续
+                });
+            });
+        }
+
+        // 渲染字体列表
+        function renderFontList(fonts, text) {
+            if (!fonts || fonts.length === 0) {
+                fontListEl.innerHTML = '<div class="loading">该分类下没有找到字体。</div>';
+                updateCategoryInfo(`该分类下没有找到字体 (共${allFontData.length}个字体)`);
+                return;
+            }
+
+            fontListEl.innerHTML = '';
+            fonts.forEach(font => {
+                const div = document.createElement('div');
+                div.className = 'font-item';
+
+                const nameDiv = document.createElement('div');
+                nameDiv.className = 'font-name';
+                nameDiv.textContent = font.name;
+
+                const styleDiv = document.createElement('div');
+                styleDiv.className = 'font-style';
+                styleDiv.textContent = `样式: ${font.style || 'Regular'}`;
+
+                const fileDiv = document.createElement('div');
+                fileDiv.className = 'font-file';
+                fileDiv.textContent = `文件: ${font.file}`;
+
+                const previewDiv = document.createElement('div');
+                previewDiv.className = 'font-preview';
+                previewDiv.style.fontFamily = `'${font.name}'`;
+                previewDiv.textContent = text;
+
+                const sampleDiv = document.createElement('div');
+                sampleDiv.className = 'font-sample';
+                sampleDiv.style.fontFamily = `'${font.name}'`;
+                sampleDiv.textContent = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n0123456789';
+
+                div.appendChild(nameDiv);
+                div.appendChild(styleDiv);
+                div.appendChild(fileDiv);
+                div.appendChild(previewDiv);
+                div.appendChild(sampleDiv);
+                fontListEl.appendChild(div);
+            });
+
+            updateCategoryInfo(`显示 ${fonts.length} 个字体 (共${allFontData.length}个字体)`);
+        }
+
+        // 更新分类信息
+        function updateCategoryInfo(info) {
+            categoryInfoEl.textContent = info;
+        }
+
+        // 刷新功能
+        async function refreshFonts() {
+            loadedCategories.clear();
+            await fetchAllFonts();
+        }
+
+        // 事件监听
+        previewTextEl.addEventListener('input', function () {
+            const filteredFonts = allFontData.filter(FONT_CATEGORIES[currentCategory].filter);
+            renderFontList(filteredFonts, this.value);
+        });
+
+        refreshBtn.addEventListener('click', refreshFonts);
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', fetchAllFonts);
+    </script>
+</body>
+
+</html>
